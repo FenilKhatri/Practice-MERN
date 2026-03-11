@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 const Login = () => {
 
@@ -26,18 +27,17 @@ const Login = () => {
 
       const data = await res.json();
       if(!res.ok) {
-        return console.log("Error:", data?.message || "Failed to fetch!");
+        return toast.error(data?.message || "Failed to fetch!");
       };
 
       localStorage.setItem("token", data?.token);
       localStorage.setItem("role", data?.user?.role);
       localStorage.setItem("data", JSON.stringify(data.user));
 
-      alert(data?.message || "Logged In succesfully!");
+      toast.success(data?.message || "Logged In succesfully!");
       navigate("/");
-      console.log("Hello");
     } catch (error) {
-      console.log(error);
+      toast.error(error?.message || "Failed to fetch!");
     } finally {
       setLoading(false);
     }

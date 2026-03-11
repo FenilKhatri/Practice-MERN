@@ -102,4 +102,131 @@ const userLoginController = async (req, res) => {
   }
 };
 
-export { userRegisterController, userLoginController };
+// profile
+const userProfile = async (req, res) => {
+  try {
+    // 1. Fetch userId
+    const userId = req.user;
+    if (!userId) {
+      return res.status(400).json({
+        message: "Invalid UserId!",
+      });
+    }
+
+    // 2. Fetch user
+    const user = await User.findById(userId);
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found!",
+      });
+    }
+
+    return res.status(200).json({
+      message: "User found!",
+      user: {
+        name: user.name,
+        email: user.email,
+      },
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: "Internal Server Error!",
+      error: error.message,
+    });
+  }
+};
+
+// update profile
+const updateProfile = async (req, res) => {
+  try {
+    // 1. Fetch userId
+    const userId = req.user?._id || req.user?.id;
+    if (!userId) {
+      return res.status(400).json({
+        message: "Invalid UserId!",
+      });
+    }
+
+    // 2. Fetch user
+    const user = await User.findById(userId);
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found!",
+      });
+    }
+
+    const { name, email } = req.body;
+    user.name = name || user.name;
+    user.email = email || user.email;
+
+    await user.save();
+
+    return res.status(200).json({
+      message: "User profile updated!",
+      user: {
+        name: user.name,
+        email: user.password,
+      },
+    });
+  } catch (error) {
+    return res
+      .status(500)
+      .json({ message: "Internal Server Error!", error: error.message });
+  }
+};
+
+// Forgot password
+const forgotPassword = async (req, res) => {
+  try {
+    const user = req.user;
+
+    if (!user) {
+      return res.status(400).json({
+        message: "Invalid User!",
+      });
+    }
+
+    const { newPassword, confirmNewPassword } = req.body;
+
+    if (!newPassword || !confirmNewPassword) {
+      return res.status(400).json({
+        message: "Please fill both fields!",
+      });
+    }
+
+    if (newPassword !== confirmNewPassword) {
+      return res.status(400).json({
+        message: "Passwords do not match!",
+      });
+    }
+
+    const passRegEx =
+      /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*(){}\[\]+\-*=]).{6,}$/;
+
+    if (!passRegEx.test(newPassword)) {
+      return res.status(400).json({
+        message: "Weak credentials!",
+      });
+    }
+
+    user.password = await bcrypt.hash(newPassword, 10);
+    await user.save();
+
+    return res.status(200).json({
+      message: "Password changed successfully!",
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: "Internal Server Error!",
+      error: error.message,
+    });
+  }
+};
+
+export {
+  userRegisterController,
+  userLoginController,
+  userProfile,
+  updateProfile,
+  forgotPassword,
+};

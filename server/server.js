@@ -6,6 +6,9 @@ import adminRouter from "./routes/adminRoute.js";
 import cors from "cors";
 import dns from "dns";
 import productRouter from "./routes/productRoute.js";
+import paymentRoute from "./routes/paymentRoute.js";
+import cartRouter from "./routes/cartRoute.js";
+import orderRouter from "./routes/orderRoute.js";
 
 dotenv.config();
 dns.setServers(['8.8.8.8', '8.8.4.4']);
@@ -20,6 +23,9 @@ app.use("/api/products", productRouter);
 app.use("/api/users", userRouter);
 app.use("/api/admin", adminRouter);
 app.use("/uploads", express.static("uploads"));
+app.use("/api/payment", paymentRoute);
+app.use("/api/cart", cartRouter)
+app.use("/api/orders", orderRouter)
 
 app.listen(PORT, () => {
   connectDB();

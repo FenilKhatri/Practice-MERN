@@ -41,10 +41,11 @@ const Products = () => {
   };
 
   const addToCart = async (productId) => {
-    const API = `http://localhost:8000/api/users/cart/${productId}`;
+    const API = "http://localhost:8000/api/cart/add";
 
     try {
       const token = localStorage.getItem("token");
+      if (!token) return toast.error("Please login again!");
 
       const res = await fetch(API, {
         method: "POST",
@@ -52,7 +53,7 @@ const Products = () => {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ quantity: 1 }),
+        body: JSON.stringify({ productId, quantity: 1 }),
       });
 
       const data = await res.json();
@@ -61,7 +62,7 @@ const Products = () => {
         return toast.error(data?.message || "Failed to add to cart!");
       }
 
-      toast.success("Added to cart!");
+      toast.success(data?.message || "Added to cart!");
       console.log("Cart:", data.cart);
     } catch (error) {
       toast.error(error?.message || "Failed to add to cart!");

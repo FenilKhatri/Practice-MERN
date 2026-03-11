@@ -1,4 +1,4 @@
-import AddToCart from "../model/AddToCart.js";
+import AddToCart from "../model/Cart.js";
 
 const updateCartQuantity = async (req, res) => {
   try {

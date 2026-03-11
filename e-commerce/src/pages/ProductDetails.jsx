@@ -34,7 +34,7 @@ const ProductDetails = () => {
   };
 
   const handleAddToCart = async (productId) => {
-    const API = `http://localhost:8000/api/users/cart/${productId}`;
+    const API = `http://localhost:8000/api/cart/add`;
     const token = localStorage.getItem("token");
 
     try {
@@ -44,7 +44,7 @@ const ProductDetails = () => {
           "Content-type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ quantity: 1 }),
+        body: JSON.stringify({ productId, quantity: 1 }),
       });
       const data = await res.json();
       if (!res.ok) {

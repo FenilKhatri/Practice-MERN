@@ -1,5 +1,6 @@
 import React from "react";
 import { NavLink, useNavigate } from "react-router-dom";
+import { CgProfile } from "react-icons/cg";
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -39,6 +40,9 @@ const Navbar = () => {
                     <NavLink to="/products" className={activeLinks}>
                       Products
                     </NavLink>
+                    <NavLink to="/cart" className={activeLinks}>
+                      Cart
+                    </NavLink>
                   </>
                 ) : (
                   <>
@@ -57,15 +61,25 @@ const Navbar = () => {
                     <NavLink to="/about" className={activeLinks}>
                       About Us
                     </NavLink>
+
                   </>
                 )}
               </li>
             </ul>
           </div>
           {/* Auth btns */}
-          <div className="flex gap-4">
+          <div className="flex gap-4 items-center justify-center">
             {token ? (
               <>
+              <NavLink to="/profile">
+                <CgProfile size={30}/>
+              </NavLink>
+                <NavLink
+                  to="/cart"
+                  className="border-2 border-blue-200 text-blue-800 hover:bg-blue-200 py-2 px-3 rounded-xl hover:rounded-3xl transition-all font-semibold inline-block"
+                >
+                  Cart
+                </NavLink>
                 <NavLink
                   to="/orders"
                   className="border-2 border-blue-200 text-blue-800 hover:bg-blue-200 py-2 px-3 rounded-xl hover:rounded-3xl transition-all font-semibold inline-block"

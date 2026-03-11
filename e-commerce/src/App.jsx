@@ -11,7 +11,10 @@ import AdminPanel from "./pages/admin/AdminPanel";
 import AdminRoutes from "./Routes/AdminRoutes";
 import { ToastContainer } from "react-toastify";
 import ProductDetails from "./pages/ProductDetails";
+import Cart from "./pages/Cart";
 import Orders from "./pages/Orders";
+import Profile from "./pages/Profile";
+import ForgotPassword from "./pages/ForgotPassword";
 
 const App = () => {
   return (
@@ -55,9 +58,28 @@ const App = () => {
           }
         />
 
+        <Route path="/cart" element={
+          <ProtectedRoutes>
+            <Cart />
+          </ProtectedRoutes>
+        }></Route>
+
         <Route path="/orders" element={
           <ProtectedRoutes>
             <Orders />
+          </ProtectedRoutes>
+        }></Route>
+
+        <Route path="/profile" element={
+          <ProtectedRoutes>
+            <Profile />
+          </ProtectedRoutes>
+        }></Route>
+
+        
+        <Route path="/users/forgot-password" element={
+          <ProtectedRoutes>
+            <ForgotPassword />
           </ProtectedRoutes>
         }></Route>
       </Routes>
